@@ -18,6 +18,7 @@
   },
   "build": {
     "appId": "com.nillysrealm.desktop",
+    "icon": "src/icon.png",
     "files": [
       "src/**/*"
     ],
