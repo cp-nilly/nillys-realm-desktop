@@ -5,6 +5,7 @@
   "private": true,
   "description": "The desktop window for Nilly's Realm: opens the live website",
   "author": "Nilly's Realm",
+  "license": "MIT",
   "homepage": "https://nillysrealm.com",
   "main": "src/main.js",
   "scripts": {
