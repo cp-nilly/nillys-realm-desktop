@@ -58,4 +58,17 @@ jobs:
           merge-multiple: true
       - env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" files/* --repo "$GITHUB_REPOSITORY" --draft --verify-tag --title "$GITHUB_REF_NAME" --generate-notes
+        # "file#label": the release page shows the label, so players see which file is theirs;
+        # the download's address keeps the file's name, which the updater and the site use.
+        run: |
+          files=()
+          for f in files/*; do
+            case "$f" in
+              *.exe) label="Windows installer (recommended)" ;;
+              *.zip) label="Windows zip, no install" ;;
+              *.AppImage) label="Linux app (AppImage)" ;;
+              *) label="For automatic updates, not a download (${f#files/})" ;;
+            esac
+            files+=("$f#$label")
+          done
+          gh release create "$GITHUB_REF_NAME" "${files[@]}" --repo "$GITHUB_REPOSITORY" --draft --verify-tag --title "$GITHUB_REF_NAME" --generate-notes
