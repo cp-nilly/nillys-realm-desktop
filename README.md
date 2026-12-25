@@ -38,3 +38,9 @@ Needs Node 22.12 or newer.
 To release: raise the version (`npm version patch`) and push its tag. The
 [workflow](.github/workflows/release.yml) builds that tag and drafts a release, which
 players get once the draft is published.
+
+## License
+
+The code is under the [MIT license](LICENSE). The Nilly's Realm name and logo
+(`src/icon.png`) are not included, and may not be used for other projects or modified
+versions. The game itself isn't part of this repository, and this license doesn't cover it.
