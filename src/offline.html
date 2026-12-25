@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'" />
+    <title>Nilly's Realm</title>
+    <style>
+      body { margin: 0; height: 100vh; display: grid; place-content: center; justify-items: center; gap: 16px; background: #000; color: #ddd; font: 18px sans-serif; }
+      button { font: inherit; padding: 8px 24px; background: #333; color: #fff; border: 0; border-radius: 4px; cursor: pointer; }
+      button:hover { background: #444; }
+    </style>
+  </head>
+  <body>
+    <div>Can't reach Nilly's Realm. Check your internet connection.</div>
+    <button>Try again</button>
+    <script>
+      const to = new URLSearchParams(location.search).get("to");
+      document.querySelector("button").onclick = () => location.replace(to);
+      addEventListener("online", () => location.replace(to));
+    </script>
+  </body>
+</html>
